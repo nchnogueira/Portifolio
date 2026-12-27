@@ -1510,6 +1510,23 @@ main {
   margin-bottom: 4px;
 }
 
+.pub-authors {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  margin-bottom: 3px;
+}
+
+.pub-authors strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.book-plate .pub-authors {
+  margin-bottom: 10px;
+}
+
 .pub-venue {
   display: block;
   font-size: 13.5px;

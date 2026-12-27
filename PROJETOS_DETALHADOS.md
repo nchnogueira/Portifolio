@@ -162,24 +162,28 @@ Além dos estudos independentes listados abaixo, a pesquisa de dissertação em 
 
 ## Produção Científica e Publicações
 
-1. **Análise Espacial e Temporal das Temperaturas Máximas Anuais no Estado do Rio de Janeiro**  
-   NOGUEIRA, N. C.; SANTANA, G. R. A.; HOLENDER, B. V.; SANTOS, E. B. (2025).  
+1. **Influência do El Niño–Oscilação Sul (ENOS) sobre as médias mensais de temperatura e precipitação no Estado do Rio de Janeiro**  
+   **NOGUEIRA, N. C.**; SANTANA, G. R. A.; SANTOS, E. B. (2026).  
+   Submetido ao 4º ClimaTecBr. Análise de correlação de Pearson entre o Índice Oceânico Niño (ION/NOAA) e médias mensais de temperatura e precipitação (ERA5-Land, 1981–2025) no estado do Rio de Janeiro.
+
+2. **Análise Espacial e Temporal das Temperaturas Máximas Anuais no Estado do Rio de Janeiro**  
+   **NOGUEIRA, N. C.**; SANTANA, G. R. A.; HOLENDER, B. V.; SANTOS, E. B. (2025).  
    Revista Educação, Clima e Tecnologias (Editora NUPEM/UFRJ) / 3º ClimaTecBr.
 
-2. **Caracterização Temporal da Temperatura do Ar em Campos dos Goytacazes-RJ: Padrões e Tendências Climáticas**  
-   SANTOS, E. B.; SANTANA, G. R. A.; NOGUEIRA, N. C.; HOLENDER, B. V. (2025).  
+3. **Caracterização Temporal da Temperatura do Ar em Campos dos Goytacazes-RJ: Padrões e Tendências Climáticas**  
+   SANTOS, E. B.; SANTANA, G. R. A.; **NOGUEIRA, N. C.**; HOLENDER, B. V. (2025).  
    Anais do 22º Congresso Nacional de Meio Ambiente de Poços de Caldas.
 
-3. **Mapeamento Bibliométrico da Relação entre Libras e Educação: Uma Revisão Integrativa com Bibliometrix**  
-   MIRANDA, A. E. S.; NOGUEIRA, N. C.; SILVA, L. R. (2024).  
+4. **Mapeamento Bibliométrico da Relação entre Libras e Educação: Uma Revisão Integrativa com Bibliometrix**  
+   MIRANDA, A. E. S.; **NOGUEIRA, N. C.**; SILVA, L. R. (2024).  
    Coletânea Interdisciplinar dos Espaços Surdos, v. 1, p. 73–86. Even3 Publicações. ISBN: 978-65-272-08.
 
-4. **Análise de Índices de Extremos Climáticos (SPI e SPEI) na Região Hidrográfica Baixo Paraíba do Sul e Itabapoana**  
-   SANTOS, E. B.; SANTANA, G. R. A.; NOGUEIRA, N. C.; HOLENDER, B. V. (2023).  
+5. **Análise de Índices de Extremos Climáticos (SPI e SPEI) na Região Hidrográfica Baixo Paraíba do Sul e Itabapoana**  
+   SANTOS, E. B.; SANTANA, G. R. A.; **NOGUEIRA, N. C.**; HOLENDER, B. V. (2023).  
    Livro Gestão Ambiental, v. 1, p. 113–122. Campina Grande: EPTEC. *(Entre os 15 melhores trabalhos do 20º Congresso Nacional de Meio Ambiente).*
 
-5. **Livro: Um Guia Prático de Bioestatística com a Linguagem R**  
-   NOGUEIRA, N. C.; BARBOZA, C. A. M.; PAIVA, P. C. (2023).  
+6. **Livro: Um Guia Prático de Bioestatística com a Linguagem R**  
+   **NOGUEIRA, N. C.**; BARBOZA, C. A. M.; PAIVA, P. C. (2023).  
    Instituto de Biodiversidade e Sustentabilidade (NUPEM/UFRJ). *(Menção Honrosa na 12ª Semana de Integração Acadêmica da UFRJ).*
 
 ---
