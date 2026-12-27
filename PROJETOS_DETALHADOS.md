@@ -55,8 +55,9 @@ Simulação tridimensional desenvolvida para a disciplina de Dualidade da Luz e 
 
 Aplicação web e versão Android offline (Capacitor) desenvolvida no LAMET/UENF para divulgação científica e educação climática.
 
-- **Escopo:** Consulta histórica de temperatura do ar e precipitação acumulada na data de nascimento do usuário em até 5.570 municípios brasileiros, comparando os registros com a normal climatológica de 1991–2020.
-- **Arquitetura:** Dados de reanálise ERA5-Land (1950–2024) e INMET modelados em DuckDB, backend em Python (FastAPI) e frontend em HTML5, CSS3, JavaScript e Leaflet, com versão empacotada para Android via Capacitor e hospedagem web em Firebase.
+- **Escopo:** Consulta histórica de temperatura do ar e precipitação acumulada na data de nascimento do usuário em até 5.563 municípios brasileiros (ERA5-Land 1950–2020), comparativo de normais climatológicas (1961–1990 vs 1991–2020), listras climáticas (Warming Stripes), comparador entre municípios, módulos de educação climática e quiz interativo.
+- **Arquitetura:** ETL em DuckDB/Python gerando base estática para frontend em React, Vite, TypeScript, Tailwind CSS, Recharts e Leaflet, com Auth/Firestore/Hosting no Firebase e versão empacotada para Android via Capacitor.
+- **Acesso:** [clima-nascimento-uenf.web.app](https://clima-nascimento-uenf.web.app/)
 
 ### 6. MeteoRApp: Plataforma Hidrometeorológica Interativa
 
