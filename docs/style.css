@@ -338,13 +338,13 @@ button:focus-visible {
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
-  padding: 6px 12px 6px 6px;
+  padding: 7px 16px 7px 14px;
   border-radius: 999px;
   background-color: var(--surface-glass);
   border: 1px solid var(--line);
@@ -356,12 +356,50 @@ button:focus-visible {
   border-color: var(--line-strong);
 }
 
-.brand-mark svg {
-  width: 24px;
-  height: 24px;
-  color: var(--accent);
+.brand-monogram {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1;
   flex-shrink: 0;
 }
+
+.brand-brace {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.brand-nn-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.brand-nn {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.brand-stripes {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: 3px;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.brand-stripes span:nth-child(1) { background-color: #2166ac; }
+.brand-stripes span:nth-child(2) { background-color: #4393c3; }
+.brand-stripes span:nth-child(3) { background-color: #92c5de; }
+.brand-stripes span:nth-child(4) { background-color: #e6e2d8; }
+.brand-stripes span:nth-child(5) { background-color: #f4a582; }
+.brand-stripes span:nth-child(6) { background-color: #d6604d; }
+.brand-stripes span:nth-child(7) { background-color: #b2182b; }
 
 .header-actions {
   display: flex;
@@ -1952,7 +1990,7 @@ main {
   }
 
   .brand-mark {
-    padding: 6px;
+    padding: 7px 12px;
   }
 
   .hero-section {
