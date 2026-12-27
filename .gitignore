@@ -1,0 +1,28 @@
+.Rproj.user
+.Rhistory
+.RData
+.RData*
+.Ruserdata
+*.RDataTmp
+/Numero_R_Downloads/data
+/Numero_R_Downloads/data_csv
+Numero_R_Downloads/df_final.csv
+Numero_R_Downloads/df_final.rar
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Python e ambientes virtuais
+.venv/
+__pycache__/
+*.pyc
+
+# Segredos e arquivos pessoais
+.env
+.env.*
+curriculo.json
+curriculo*.pdf
+curriculo*.typ
+.impeccable/

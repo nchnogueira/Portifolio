@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Atlas Histórico de Secas e Risco Hídrico do Estado do Rio de Janeiro (1981–2026)</title>
+  <meta name="description" content="Atlas histórico de risco hídrico e monitoramento multiescalar de secas do Estado do Rio de Janeiro com dados CHIRPS v3, ERA5-Land, SPEI-3/6/12/24 e projeção ARIMA.">
+  <meta name="author" content="Nícolas Chenquel Nogueira">
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+  <!-- Estilos Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <!-- KaTeX para renderização matemática -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Estilos da aplicação -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <div class="brand-insignia" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <div class="brand-badge-row">
+            <a class="back-link" href="../">&larr; Portfólio</a>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="inst-tag">UENF &middot; LAMET</span>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="telemetry-tag">CHIRPS v3 &middot; 0,05&deg; (~5,5 km) &middot; 1981&ndash;2026 &middot; ARIMA 12 meses</span>
+          </div>
+          <h1>Atlas Histórico de Secas e Risco Hídrico do Estado do Rio de Janeiro</h1>
+          <p>Monitoramento multiescalar de secas, balanço hídrico e séries temporais dos 92 municípios fluminenses</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navegação de módulos">
+        <button class="nav-tab-btn active" data-tab="tab-atlas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+            <line x1="8" y1="2" x2="8" y2="18"></line>
+            <line x1="16" y1="6" x2="16" y2="22"></line>
+          </svg>
+          Mapa e série
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-methodology">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Metodologia
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-about">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          Sobre e dados
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- ABA 1: MAPA, LINHA DO TEMPO E GRÁFICO -->
+    <div id="tab-atlas" class="tab-pane active">
+
+      <section class="intro-card" aria-label="Guia de interpretação do Atlas">
+        <div class="intro-header">
+          <div class="intro-title-group">
+            <span class="intro-badge">Guia de leitura</span>
+            <h2>Monitoramento multiescalar do balanço hídrico fluminense</h2>
+          </div>
+          <button id="btnToggleIntro" class="intro-toggle-btn" aria-expanded="true" aria-controls="introContent" title="Recolher ou expandir guia">
+            <span id="introToggleText">Recolher guia</span>
+            <svg id="introToggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div id="introContent" class="intro-content">
+          <p class="intro-overview-text">
+            Este atlas acompanha a evolução espaço-temporal do déficit e do superávit hídrico nos 92 municípios do Rio de Janeiro entre janeiro de 1981 e setembro de 2026 (549 meses observados), com projeção autorregressiva ARIMA de 12 meses (outubro de 2026 a setembro de 2027). A grade contínua de 0,05&deg; (~5,5 km, 1.746 células) combina precipitação do satélite CHIRPS v3 e temperatura da reanálise ERA5-Land.
+          </p>
+
+          <div class="intro-grid">
+            <div class="intro-box">
+              <div class="intro-box-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+                O que o SPEI informa
+              </div>
+              <p>
+                Diferente de índices que usam apenas precipitação (como o SPI), o SPEI (Standardized Precipitation-Evapotranspiration Index) representa o balanço hídrico mensal:
+              </p>
+              <div class="formula-inline">
+                $$D_i = P_i - \text{PET}_i$$
+              </div>
+              <p>
+                Ao incluir a evapotranspiração potencial (PET), o índice capta o efeito da temperatura elevada sobre a perda de água do solo e da vegetação.
+              </p>
+            </div>
+
+            <div class="intro-box">
+              <div class="intro-box-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                As 4 escalas temporais
+              </div>
+              <ul>
+                <li><strong>SPEI-3 (agrícola):</strong> acúmulo de 3 meses, sensível à umidade superficial do solo e culturas de ciclo curto.</li>
+                <li><strong>SPEI-6 (sazonal):</strong> 6 meses, integrando a transição entre estação chuvosa e seca.</li>
+                <li><strong>SPEI-12 (hidrológica):</strong> 12 meses, relacionado a vazões de bacias e volume de grandes reservatórios.</li>
+                <li><strong>SPEI-24 (aquíferos):</strong> 24 meses, indicando secas plurianuais persistentes e recarga subterrânea.</li>
+              </ul>
+            </div>
+
+            <div class="intro-box">
+              <div class="intro-box-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                Como interpretar o mapa
+              </div>
+              <ul>
+                <li><strong>Vermelho e marrom (SPEI &le; -1,0):</strong> déficit hídrico (seca moderada a excepcional).</li>
+                <li><strong>Branco (-0,5 a +0,5):</strong> condições próximas à média climatológica de 1981–2026.</li>
+                <li><strong>Azul (SPEI &ge; +1,0):</strong> superávit hídrico e umidade acima da média.</li>
+                <li><strong>Sólido vs. hachurado:</strong> até setembro de 2026 os valores são observados; de outubro de 2026 a setembro de 2027, listras diagonais indicam projeção ARIMA.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-ribbon" aria-label="Controles do Atlas">
+        <div class="control-group">
+          <label class="control-label" for="selectMuni">Território</label>
+          <select id="selectMuni" class="select-muni">
+            <option value="ALL">Todos os 92 municípios (visão estadual)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Escala temporal</span>
+          <div class="scale-toggle-group" role="group" aria-label="Escalas do SPEI">
+            <button class="scale-btn" data-scale="3" title="Seca agrícola de curto prazo (3 meses)">SPEI-3</button>
+            <button class="scale-btn" data-scale="6" title="Seca sazonal (6 meses)">SPEI-6</button>
+            <button class="scale-btn active" data-scale="12" title="Seca hidrológica (12 meses)">SPEI-12</button>
+            <button class="scale-btn" data-scale="24" title="Seca profunda e aquíferos (24 meses)">SPEI-24</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Eventos</span>
+          <div class="event-shortcuts">
+            <button class="shortcut-btn" data-event="megadrought2014" title="Pico da megasseca do Sudeste brasileiro">
+              <span class="status-dot dot-red" aria-hidden="true"></span>
+              Megasseca (2014&ndash;2015)
+            </button>
+            <button class="shortcut-btn" data-event="flood2011" title="Cheias de 2011 no Sudeste">
+              <span class="status-dot dot-blue" aria-hidden="true"></span>
+              Cheias (2011)
+            </button>
+            <button class="shortcut-btn" data-event="crisis2001" title="Estiagem de 2001">
+              <span class="status-dot dot-amber" aria-hidden="true"></span>
+              Estiagem (2001)
+            </button>
+            <button class="shortcut-btn" data-event="latest" title="Último mês observado">
+              <span class="status-dot dot-cyan" aria-hidden="true"></span>
+              Último mês
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-card">
+        <div class="map-header">
+          <div class="map-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            Malha de 0,05&deg; (~5,5 km) &middot; 1.746 células no Estado do Rio de Janeiro
+          </div>
+          <div id="currentDateBadge" class="date-badge">Setembro de 2026</div>
+        </div>
+
+        <div class="map-stage">
+          <div id="map"></div>
+
+          <div id="mapHud" class="map-hud-overlay">
+            <div id="hudLocationTitle" class="hud-location-title">Território selecionado</div>
+            <div id="hudLocationName" class="hud-location-name">Todos os 92 municípios</div>
+            <div class="hud-metric-row">
+              <div id="hudSpeiVal" class="hud-spei-value">--</div>
+              <div id="hudSpeiBadge" class="hud-spei-badge">Normalidade</div>
+            </div>
+            <div class="hud-state-coverage">
+              <div id="hudCoverageText">Território em seca (SPEI &lt; -1,0): <strong>--</strong></div>
+              <div class="coverage-bar">
+                <div id="hudCoverageFill" class="coverage-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-legend-bar">
+            <div class="legend-bar-title">
+              <span>Índice SPEI</span>
+              <span>0,05&deg;</span>
+            </div>
+            <div class="legend-bar-gradient"></div>
+            <div class="legend-bar-ticks">
+              <span>&le; -2,0</span>
+              <span>-1,5</span>
+              <span>-1,0</span>
+              <span>0,0</span>
+              <span>+1,0</span>
+              <span>+1,5</span>
+              <span>&ge; +2,0</span>
+            </div>
+            <div class="legend-bar-labels">
+              <span class="label-drought">&larr; Seca crítica</span>
+              <span class="label-normal">Normalidade</span>
+              <span class="label-wet">Úmido &rarr;</span>
+            </div>
+            <div class="legend-bar-hatch-note">
+              <span class="hatch-sample-icon" aria-hidden="true"></span>
+              <span><strong>Textura hachurada:</strong> projeção ARIMA (12 meses)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-slider-container">
+          <div class="slider-controls-row">
+            <div class="playback-btn-group">
+              <button id="btnPrev" class="playback-btn" title="Mês anterior (seta esquerda)" aria-label="Mês anterior">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                  <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"></line>
+                </svg>
+              </button>
+              <button id="btnPlay" class="playback-btn btn-play-nasa" title="Reproduzir ou pausar animação temporal" aria-label="Reproduzir animação">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </button>
+              <button id="btnNext" class="playback-btn" title="Próximo mês (seta direita)" aria-label="Próximo mês">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                  <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"></line>
+                </svg>
+              </button>
+            </div>
+
+            <select id="selectSpeed" class="speed-select" title="Velocidade de reprodução" aria-label="Velocidade de reprodução">
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="2">2.0x</option>
+              <option value="4">4.0x</option>
+            </select>
+
+            <div class="slider-track-wrapper">
+              <input type="range" id="timeSlider" class="time-slider" min="0" max="560" value="548" step="1" aria-label="Linha do tempo mensal (1981 a 2027)">
+              <div class="slider-labels-row">
+                <span>1981</span>
+                <span>1990</span>
+                <span>2000</span>
+                <span>2010</span>
+                <span>2020</span>
+                <span>2026</span>
+                <span class="slider-label-forecast">Prev. 2026/27</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="decade-shortcuts-row">
+            <span class="decade-label">Atalhos</span>
+            <button class="decade-btn" data-year="1981">1981</button>
+            <button class="decade-btn" data-year="1990">1990</button>
+            <button class="decade-btn" data-year="2000">2000</button>
+            <button class="decade-btn" data-year="2010">2010</button>
+            <button class="decade-btn" data-year="2020">2020</button>
+            <button class="decade-btn" data-year="2024">2024</button>
+            <button class="decade-btn active" data-year="latest">Set/2026</button>
+            <button class="decade-btn decade-btn-forecast" data-year="2026-fc">Prev. 2026/27</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="analytics-card">
+        <div class="analytics-header">
+          <div class="analytics-title">
+            <h3 id="chartHeaderTitle">Diagnóstico climatológico e projeção temporal</h3>
+            <p id="chartHeaderSubtitle">Selecione uma célula na grade ou um município no menu para inspecionar os registros</p>
+          </div>
+          <button id="btnExportCSV" class="btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Exportar série (CSV)
+          </button>
+        </div>
+
+        <div class="kpi-grid">
+          <div id="kpiCurrentCard" class="kpi-card severity-normal">
+            <span class="kpi-label">Classificação no mês</span>
+            <span id="kpiCurrentVal" class="kpi-value">--</span>
+            <span id="kpiCurrentSub" class="kpi-subtext">Data de referência selecionada</span>
+          </div>
+
+          <div class="kpi-card severity-extreme">
+            <span class="kpi-label">Pior seca registrada</span>
+            <span id="kpiWorstDrought" class="kpi-value">--</span>
+            <span id="kpiWorstDroughtSub" class="kpi-subtext">Mínimo da série histórica</span>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-label">Projeção 12 meses (ARIMA)</span>
+            <span id="kpiForecast" class="kpi-value">--</span>
+            <span id="kpiForecastSub" class="kpi-subtext">Horizonte h = 12 (2026–2027)</span>
+          </div>
+        </div>
+
+        <div id="speiChart"></div>
+      </section>
+
+    </div>
+
+    <!-- ABA 2: METODOLOGIA E LIMITAÇÕES -->
+    <div id="tab-methodology" class="tab-pane">
+      <article class="methodology-container">
+        <header class="methodology-header">
+          <h2>Fundamentação metodológica e limitações</h2>
+          <p>Harmonização espacial, balanço hídrico, padronização estatística multiescalar e modelagem autorregressiva de séries temporais.</p>
+        </header>
+
+        <section class="methodology-section">
+          <h3>1. Fontes de dados e harmonização espacial</h3>
+          <p>
+            A caracterização de normais climatológicas exige séries com pelo menos 30 anos (Organização Meteorológica Mundial). O pipeline integra duas bases abertas de cobertura contínua:
+          </p>
+          <ul>
+            <li>
+              <strong>CHIRPS v3 (Climate Hazards Group InfraRed Precipitation with Station data v3.0, RNL):</strong>
+              desenvolvido pelo Climate Hazards Center (UCSB) e USGS (Funk et al., 2015). Extraído da coleção <code>UCSB-CHC/CHIRPS/V3/DAILY_RNL</code> no Google Earth Engine com resolução espacial nativa de $0{,}05^\circ$ ($\approx 5{,}5\text{ km}$). Combina estimativas térmicas infravermelhas de satélite, reanálise e estações pluviométricas de superfície. A série observada cobre de janeiro de 1981 a setembro de 2026 (549 meses) nas 1.746 células do território fluminense.
+            </li>
+            <li>
+              <strong>ERA5-Land (ECMWF Copernicus Climate Change Service):</strong>
+              reanálise atmosférica com resolução de $0{,}1^\circ$ ($\approx 9\text{ km}$) descrita por Muñoz-Sabater et al. (2021). A temperatura média do ar a 2 metros ($T_m$) foi harmonizada para os centroides das 1.746 células do CHIRPS v3.
+            </li>
+          </ul>
+        </section>
+
+        <section class="methodology-section">
+          <h3>2. Balanço hídrico e evapotranspiração potencial</h3>
+          <p>
+            Ao contrário do SPI (McKee et al., 1993), que considera apenas anomalias de precipitação, o SPEI (Vicente-Serrano et al., 2010) incorpora a demanda evaporativa atmosférica. O balanço hídrico mensal para o mês $i$ é dado por:
+          </p>
+          <div class="latex-block">
+            $$D_i = P_i - \text{PET}_i \quad [\text{mm/mês}]$$
+          </div>
+          <p>
+            onde $P_i$ é a precipitação mensal do CHIRPS v3 e $\text{PET}_i$ é a evapotranspiração potencial estimada pelo método de Thornthwaite (1948), conforme adotado por Vicente-Serrano et al. (2010):
+          </p>
+          <div class="latex-block">
+            $$\text{PET}_m = 16 \left( \frac{10 \, T_m}{I} \right)^a \left( \frac{N}{12} \right) \left( \frac{d_m}{30} \right)$$
+          </div>
+          <p>
+            Nessa equação, $T_m$ é a temperatura média do mês em &deg;C, $d_m$ é o número de dias do mês, $N$ é o fotoperíodo médio diário (função da latitude $\phi$ e da declinação solar) e $I$ é o índice de calor anual:
+          </p>
+          <div class="latex-block">
+            $$I = \sum_{m=1}^{12} \left( \frac{T_m}{5} \right)^{1{,}514}$$
+          </div>
+          <p>
+            O expoente empírico $a$ é obtido em função de $I$:
+          </p>
+          <div class="latex-block">
+            $$a = 6{,}75 \times 10^{-7} I^3 - 7{,}71 \times 10^{-5} I^2 + 1{,}792 \times 10^{-2} I + 0{,}49239$$
+          </div>
+        </section>
+
+        <section class="methodology-section">
+          <h3>3. Acumulação multiescalar e distribuição log-logística</h3>
+          <p>
+            Para cada escala de acumulação $k$ meses ($k \in \{3, 6, 12, 24\}$), o balanço hídrico acumulado no ano $i$ e mês $j$ é:
+          </p>
+          <div class="latex-block">
+            $$X_{i,j}^k = \sum_{l=0}^{k-1} D_{i-l, j}$$
+          </div>
+          <p>
+            Como $X^k$ assume valores negativos quando a evapotranspiração supera a chuva, distribuições Gamma de dois parâmetros não se aplicam diretamente. A distribuição log-logística de três parâmetros ajusta os extremos com base nos L-momentos amostrais:
+          </p>
+          <div class="latex-block">
+            $$F(x) = \left[ 1 + \left( \frac{\alpha}{x - \gamma} \right)^\beta \right]^{-1}$$
+          </div>
+          <p>
+            em que $\alpha$ (escala), $\beta$ (forma) e $\gamma$ (locação) derivam dos momentos ponderados por probabilidade ($w_0, w_1, w_2$). A probabilidade acumulada $P = F(x)$ é convertida em $\text{SPEI} \sim \mathcal{N}(0, 1)$ pela aproximação de Abramowitz e Stegun (1965):
+          </p>
+          <div class="latex-block">
+            $$\text{SPEI} = W - \frac{C_0 + C_1 W + C_2 W^2}{1 + d_1 W + d_2 W^2 + d_3 W^3}$$
+          </div>
+          <p>
+            com $W = \sqrt{-2 \ln(P)}$ para $P \le 0{,}5$, $C_0 = 2{,}515517$, $C_1 = 0{,}802853$, $C_2 = 0{,}010328$, $d_1 = 1{,}432788$, $d_2 = 0{,}189269$ e $d_3 = 0{,}001308$.
+          </p>
+
+          <table class="methodology-table">
+            <thead>
+              <tr>
+                <th>Escala</th>
+                <th>Janela</th>
+                <th>Aplicação principal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SPEI-3</strong></td>
+                <td>3 meses</td>
+                <td>Seca agrícola de curto prazo: umidade na zona radicular, pastagens e culturas de ciclo curto.</td>
+              </tr>
+              <tr>
+                <td><strong>SPEI-6</strong></td>
+                <td>6 meses</td>
+                <td>Seca sazonal: déficits entre estações chuvosa e seca e pequenos reservatórios.</td>
+              </tr>
+              <tr>
+                <td><strong>SPEI-12</strong></td>
+                <td>12 meses</td>
+                <td>Seca hidrológica anual: vazão de grandes bacias (como o rio Paraíba do Sul) e reservatórios.</td>
+              </tr>
+              <tr>
+                <td><strong>SPEI-24</strong></td>
+                <td>24 meses</td>
+                <td>Seca prolongada: esgotamento plurianual e recarga de aquíferos profundos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="methodology-section">
+          <h3>4. Modelagem preditiva ARIMA (h = 12 meses)</h3>
+          <p>
+            Para projetar os 12 meses subsequentes ao fim da série observada ($h = 12$, de outubro de 2026 a setembro de 2027), ajusta-se o modelo autorregressivo integrado de médias móveis $\text{ARIMA}(p, d, q)$ de Box e Jenkins (1970):
+          </p>
+          <div class="latex-block">
+            $$\left( 1 - \sum_{i=1}^p \phi_i B^i \right) (1 - B)^d Y_t = c + \left( 1 + \sum_{j=1}^q \theta_j B^j \right) \varepsilon_t$$
+          </div>
+          <p>
+            onde $B$ é o operador de defasagem ($B^k Y_t = Y_{t-k}$), $\phi_i$ e $\theta_j$ são os coeficientes autorregressivos e de médias móveis, e $\varepsilon_t \sim \text{i.i.d. } \mathcal{N}(0, \sigma^2)$ é o ruído branco. As ordens $(p, d, q)$ foram selecionadas célula a célula pela minimização do critério AICc.
+          </p>
+          <p>
+            No mapa, as células do horizonte projetado recebem hachura diagonal sobre a cor da classe prevista para diferenciá-las visualmente dos meses observados.
+          </p>
+          <p>
+            Os intervalos de predição para o horizonte $h$ seguem a variância acumulada do erro $\sigma_h^2$:
+          </p>
+          <div class="latex-block">
+            $$\hat{Y}_{t+h} \pm z_{\alpha/2} \cdot \sigma_h$$
+          </div>
+          <p>
+            com $z_{0{,}10} \approx 1{,}28$ (intervalo de 80%) e $z_{0{,}025} \approx 1{,}96$ (intervalo de 95%).
+          </p>
+        </section>
+
+        <section class="methodology-section">
+          <h3>5. Limitações de produtos de satélite e reanálise</h3>
+          <div class="methodology-callout warning">
+            <h4>Restrições físicas e estatísticas dos dados</h4>
+            <p>
+              A interpretação dos resultados deve considerar vieses conhecidos de sensores orbitais e modelos de reanálise em escala regional:
+            </p>
+          </div>
+          <ul>
+            <li>
+              <strong>Atenuação orográfica:</strong> na Serra do Mar e na Serra dos Órgãos, onde o relevo sobe mais de 2.000 m em menos de 30 km, a grade de 5,5 km do CHIRPS v3 tende a suavizar máximos de chuva a barlavento e efeitos de sombra de chuva a sotavento.
+            </li>
+            <li>
+              <strong>Densidade desigual de estações:</strong> em regiões ou períodos com poucos pluviômetros ativos (INMET/ANA), a fusão de dados depende mais da estimativa térmica de nuvens frias, aumentando a variância.
+            </li>
+            <li>
+              <strong>Convecção isolada de verão:</strong> sistemas frontais e a ZCAS são bem representados, mas tempestades convectivas localizadas (inferiores a 10 km e de curta duração) podem ser atenuadas frente a pluviômetros pontuais.
+            </li>
+            <li>
+              <strong>Células costeiras:</strong> pontos na Baía de Guanabara, Ilha Grande e Região dos Lagos combinam fração continental e oceânica no ERA5-Land, suavizando amplitudes térmicas diárias.
+            </li>
+            <li>
+              <strong>Não estacionariedade climática:</strong> o cálculo padrão do SPEI pressupõe estacionariedade no período de referência. O aquecimento contínuo eleva a evapotranspiração potencial ($PET$) e produz tendências de longo prazo que devem ser lidas junto a testes de tendência específicos.
+            </li>
+          </ul>
+        </section>
+
+        <section class="methodology-section">
+          <h3>6. Referências bibliográficas</h3>
+          <ul class="ref-list">
+            <li>Abramowitz, M., &amp; Stegun, I. A. (1965). <em>Handbook of mathematical functions with formulas, graphs, and mathematical tables</em>. Dover Publications, New York.</li>
+            <li>Box, G. E., &amp; Jenkins, G. M. (1970). <em>Time series analysis: forecasting and control</em>. Holden-Day, San Francisco.</li>
+            <li>Funk, C., Peterson, P., Landsfeld, M., Pedreros, D., Verdin, J., Shukla, S., Husak, G., Rowland, J., Harrison, L., Hoell, A., &amp; Michaelsen, J. (2015). The climate hazards infrared precipitation with stations—a new environmental record for monitoring extremes. <em>Scientific Data</em>, 2(1), 150066.</li>
+            <li>McKee, T. B., Doesken, N. J., &amp; Kleist, J. (1993). The relationship of drought frequency and duration to time scales. In <em>Proceedings of the 8th Conference on Applied Climatology</em>, Anaheim, California (Vol. 17, No. 22, pp. 179-183).</li>
+            <li>Muñoz-Sabater, J., Dutra, E., Agustí-Panareda, A., Albergel, C., Arduini, G., Balsamo, G., Boussetta, S., Choulga, M., Harrigan, S., Hersbach, H., Martens, B., Miralles, D. G., Piles, M., Rodríguez-Fernández, N. J., Zsoter, E., Buontempo, C., &amp; Thépaut, J.-N. (2021). ERA5-Land: a state-of-the-art global reanalysis dataset for land applications. <em>Earth System Science Data</em>, 13(9), 4349-4383.</li>
+            <li>Thornthwaite, C. W. (1948). An approach toward a rational classification of climate. <em>Geographical Review</em>, 38(1), 55-94.</li>
+            <li>Vicente-Serrano, S. M., Beguería, S., &amp; López-Moreno, J. I. (2010). A multiscalar drought index sensitive to global warming: the Standardized Precipitation Evapotranspiration Index. <em>Journal of Climate</em>, 23(7), 1696-1718.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+
+    <!-- ABA 3: SOBRE E DADOS -->
+    <div id="tab-about" class="tab-pane">
+      <article class="about-container">
+        <header class="methodology-header">
+          <h2>Sobre o projeto e dados abertos</h2>
+          <p>Ciência de dados aplicada à climatologia quantitativa e ao monitoramento de risco hídrico no Rio de Janeiro.</p>
+        </header>
+
+        <section class="methodology-section">
+          <h3>Autoria e vínculo institucional</h3>
+          <p>
+            Desenvolvido por <strong>Nícolas Chenquel Nogueira</strong>, mestrando em Ciências Naturais na Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF/LAMET) e licenciado em Ciências Biológicas pela UFRJ (NUPEM).
+          </p>
+        </section>
+
+        <section class="methodology-section">
+          <h3>Reprodutibilidade e código aberto</h3>
+          <p>
+            O código da interface estática, as camadas GeoJSON, os arquivos JSON pré-processados e os scripts auxiliares de geração e validação do conjunto de dados estão disponíveis no repositório do portfólio:
+          </p>
+          <div class="export-card">
+            <div>
+              <h4>Código no GitHub</h4>
+              <p>Interface em HTML/CSS/JS, malhas GeoJSON e séries SPEI em JSON.</p>
+            </div>
+            <a href="https://github.com/nchnogueira/Portifolio/tree/main/docs/atlas-secas-rj" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path>
+              </svg>
+              Ver arquivos no GitHub
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    Atlas Histórico de Secas e Risco Hídrico do RJ &middot; 2026 &middot; Nícolas Chenquel Nogueira (UENF/LAMET) &middot; Dados: CHIRPS v3 (UCSB) e ERA5-Land (ECMWF)
+  </footer>
+
+  <!-- Bibliotecas externas: Leaflet e Apache ECharts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+
+  <!-- Módulos da aplicação -->
+  <script src="js/map.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

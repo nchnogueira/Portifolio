@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nícolas Chenquel Nogueira — Dados, Clima e Educação</title>
+  <meta name="description" content="Portfólio de Nícolas Chenquel Nogueira: ciência de dados ambientais, climatologia, desenvolvimento web científico e ensino de ciências.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Navegação principal">
+      <a class="brand" href="#inicio">N. C. Nogueira</a>
+      <div class="nav-links">
+        <a href="#projetos">Projetos</a>
+        <a href="#pesquisa">Pesquisa</a>
+        <a href="#docencia">Docência</a>
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#competencias">Competências</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="inicio" class="hero">
+      <p class="meta-line">Mestrando em Ciências Naturais (UENF) · Licenciado em Ciências Biológicas (UFRJ)</p>
+      <h1>Nícolas Chenquel Nogueira</h1>
+      <p class="lead">Desenvolvo pipelines reprodutíveis para dados climáticos, aplicações web interativas para visualização científica e materiais didáticos para o ensino de ciências.</p>
+      <p class="hero-facts">Campos dos Goytacazes, RJ · R, Python e JavaScript · Bolsista CAPES</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projetos">Ver projetos</a>
+        <a class="btn btn-secondary" href="https://lattes.cnpq.br/2784975258768462">Currículo Lattes</a>
+      </div>
+    </section>
+
+    <section class="areas" aria-labelledby="areas-heading">
+      <h2 id="areas-heading" class="sr-only">Áreas de atuação</h2>
+      <article class="area-item">
+        <h3>Ciência de dados</h3>
+        <p>Pipelines em R e Python, consultas out-of-memory com DuckDB, séries temporais, PCA, clustering e painéis interativos em Shiny</p>
+      </article>
+      <article class="area-item">
+        <h3>Climatologia e GIS</h3>
+        <p>ERA5-Land, CHIRPS v3, INMET e HidroWeb/ANA. Índices SPI, SPEI e ETCCDI, testes de Mann-Kendall e Sen, teleconexões ENSO e geoprocessamento com terra, sf e QGIS</p>
+      </article>
+      <article class="area-item">
+        <h3>Desenvolvimento web</h3>
+        <p>JavaScript, p5.js, Three.js/WebGL, Leaflet, ECharts, Tailwind CSS, FastAPI e automação com GitHub Actions</p>
+      </article>
+      <article class="area-item">
+        <h3>Educação</h3>
+        <p>Docência em Ciências, Química, Estatística Aplicada e Informática. Aprendizagem baseada em projetos (PBL), STEAM, livro didático premiado e minicursos de R</p>
+      </article>
+    </section>
+
+    <section id="projetos" class="section">
+      <div class="section-head">
+        <h2>Projetos</h2>
+        <p class="section-note">Ferramentas interativas e estudos reprodutíveis em climatologia, dados e ensino</p>
+      </div>
+
+      <h3 class="subhead">Em destaque</h3>
+
+      <article class="card card-feature">
+        <a class="card-media" href="atlas-secas-rj/" aria-label="Abrir Atlas Histórico de Secas e Risco Hídrico do RJ">
+          <img src="assets/mestrado-pipeline.png" alt="Visualização espacial do pipeline climatológico do Estado do Rio de Janeiro">
+        </a>
+        <div class="card-body">
+          <p class="card-meta">Climatologia e risco hídrico · <span class="mono">1981–2026</span> · Concluído</p>
+          <h4>Atlas Histórico de Secas e Risco Hídrico do RJ</h4>
+          <p>Aplicação web interativa para monitoramento multiescalar de secas (SPEI-3, 6, 12 e 24) em <span class="mono">1.746</span> células (<span class="mono">~5,5 km</span>) cobrindo os 92 municípios fluminenses. Reúne <span class="mono">549</span> meses observados, controle temporal contínuo, projeção ARIMA de <span class="mono">12</span> meses (<span class="mono">2026–2027</span>) e documentação de metodologia e limitações de reanálise.</p>
+          <p class="stack">CHIRPS v3 · ERA5-Land · DuckDB · R (SPEI, forecast) · Leaflet · ECharts</p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="atlas-secas-rj/">Abrir Atlas Interativo</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/nchnogueira/atlas-secas-rj">Repositório</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid grid-projects">
+        <article class="card">
+          <a class="card-media" href="https://nchnogueira.github.io/clima-rj-inmet/" aria-label="Abrir ClimaRJ">
+            <img src="assets/dashboard-clima-rj.png" alt="Painel interativo ClimaRJ de estações automáticas do INMET no RJ" loading="lazy">
+          </a>
+          <div class="card-body">
+            <p class="card-meta">Painel interativo · <span class="mono">2011–2025</span> · Concluído</p>
+            <h4>ClimaRJ — Estações automáticas do INMET</h4>
+            <p>Análise exploratória de <span class="mono">15</span> anos de observações diárias em <span class="mono">15</span> estações automáticas do INMET no Rio de Janeiro. Pipeline em Python (Pandas) com validação de cobertura acima de <span class="mono">80%</span> e interface estática com mapas e gráficos dinâmicos.</p>
+            <p class="stack">Python · Pandas · JavaScript · Leaflet · Chart.js · GitHub Actions</p>
+            <div class="card-links">
+              <a href="https://nchnogueira.github.io/clima-rj-inmet/">Abrir painel</a>
+              <a href="https://github.com/nchnogueira/clima-rj-inmet">Repositório</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-media" href="https://nchnogueira.github.io/Bio-N-Class/" aria-label="Abrir portal Bio-N-Class">
+            <img src="assets/bionclass.png" alt="Simulação de seleção natural no Bio-N-Class" loading="lazy">
+          </a>
+          <div class="card-body">
+            <p class="card-meta">Educação científica · <span class="mono">5</span> módulos publicados · Em andamento</p>
+            <h4>Bio-N-Class</h4>
+            <p>Portal aberto de aulas e simuladores interativos de Biologia e Física direto no navegador, sem necessidade de instalação. Combina teoria, simulações em tempo real e questionários com retorno imediato.</p>
+            <div class="module-links" aria-label="Módulos publicados do Bio-N-Class">
+              <a href="https://nchnogueira.github.io/Bio-N-Class/OrigemVida_Evolucao/">Origem da Vida</a>
+              <a href="https://nchnogueira.github.io/Bio-N-Class/Selecao_Natural/">Seleção Natural</a>
+              <a href="https://nchnogueira.github.io/Bio-N-Class/Tipos_Reproducao/">Reprodução</a>
+              <a href="https://nchnogueira.github.io/Bio-N-Class/Genetica_Mendeliana/">Genética</a>
+              <a href="https://nchnogueira.github.io/Bio-N-Class/Fisica_Foguetes/">FogueteLab</a>
+            </div>
+            <p class="stack">JavaScript · p5.js · Tailwind CSS · KaTeX · GitHub Pages</p>
+            <div class="card-links">
+              <a href="https://nchnogueira.github.io/Bio-N-Class/">Abrir portal</a>
+              <a href="https://github.com/nchnogueira/Bio-N-Class">Repositório</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-media" href="https://nchnogueira.github.io/sim-stern-gerlach/" aria-label="Abrir simulador de Stern-Gerlach">
+            <img src="assets/stern-gerlach.png" alt="Simulador 3D do experimento de Stern-Gerlach" loading="lazy">
+          </a>
+          <div class="card-body">
+            <p class="card-meta">Visualização científica · Concluído</p>
+            <h4>Simulador 3D do experimento de Stern-Gerlach</h4>
+            <p>Simulação interativa em WebGL que compara a previsão clássica, a quantização orbital de Bohr-Sommerfeld e o spin <span class="mono">1/2</span> de átomos de prata em campo magnético não homogêneo, com controle orbital de câmera e fórmulas em KaTeX.</p>
+            <p class="stack">Three.js · WebGL · JavaScript · KaTeX · GitHub Pages</p>
+            <div class="card-links">
+              <a href="https://nchnogueira.github.io/sim-stern-gerlach/">Abrir simulador</a>
+              <a href="https://github.com/nchnogueira/sim-stern-gerlach">Repositório</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-editorial">
+          <div class="card-body">
+            <p class="card-meta">Divulgação científica · LAMET/UENF · Web e Android</p>
+            <h4>Clima no Seu Nascimento</h4>
+            <p>Aplicação web e versão Android offline (Capacitor) que resgata temperatura e precipitação históricas na data de nascimento em até <span class="mono">5.570</span> municípios brasileiros (ERA5-Land <span class="mono">1950–2024</span> e INMET), comparando os registros com a normal climatológica <span class="mono">1991–2020</span>.</p>
+            <div class="card-spec">
+              <div><span class="spec-label">Cobertura</span><span class="mono">5.570 municípios (BR)</span></div>
+              <div><span class="spec-label">Arquitetura</span><span class="mono">DuckDB · FastAPI · Firebase / APK</span></div>
+            </div>
+            <p class="stack">Python · FastAPI · DuckDB · ERA5-Land · Leaflet · Capacitor · Firebase</p>
+          </div>
+        </article>
+
+        <article class="card card-editorial">
+          <div class="card-body">
+            <p class="card-meta">Aplicativo web · LAMET/UENF · Em produção</p>
+            <h4>MeteoRApp</h4>
+            <p>Aplicativo web do Laboratório de Meteorologia da UENF para consulta e inspeção de séries temporais de estações meteorológicas, com mapa em Leaflet, filtros temporais e exportação de relatórios. Conta com versão em produção (R/Shiny) e protótipo v2 em JavaScript/Leaflet.</p>
+            <div class="card-spec">
+              <div><span class="spec-label">Fonte</span><span class="mono">Weather Underground / LAMET</span></div>
+              <div><span class="spec-label">Saída</span><span class="mono">Mapas, séries e relatórios</span></div>
+            </div>
+            <p class="stack">R · Shiny · Leaflet · Tidyverse · JavaScript</p>
+            <div class="card-links">
+              <a href="http://pexcca-uenf.shinyapps.io/MeteoRApp/">Abrir aplicativo</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subhead">Outros projetos e produtos</h3>
+      <div class="grid grid-compact">
+        <article class="card card-editorial">
+          <div class="card-body">
+            <p class="card-meta">Educação básica · BNCC · Typst</p>
+            <h4>Projetos Educacionais em Typst</h4>
+            <p>Propostas pedagógicas, cadernos do aluno e gabaritos docentes diagramados em Typst: Oficina de Programação com The Farmer Was Replaced, Feira de Ciências Integrada (<span class="mono">24</span> experimentos) e Interclasse Multissetorial.</p>
+            <p class="stack">Typst · Markdown · BNCC · Metodologias ativas</p>
+            <div class="card-links">
+              <a href="https://github.com/nchnogueira/projetos-educacionais">Repositório</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-editorial">
+          <div class="card-body">
+            <p class="card-meta">Aplicação web · Privado · Arquitetura</p>
+            <h4>Sistema de Gestão Escolar</h4>
+            <p>Plataforma web para gestão escolar com cadastros, diários de classe integrados ao Google Planilhas, consolidação de notas e frequência e geração de boletins. Separa base cadastral e base pedagógica por número de matrícula, com autenticação e regras de segurança no Cloud Firestore.</p>
+            <p class="stack">TypeScript · Vite · Firebase Auth · Cloud Firestore · Apps Script</p>
+          </div>
+        </article>
+
+        <article class="card card-editorial">
+          <div class="card-body">
+            <p class="card-meta">Desenvolvimento web · Freelance · Publicado</p>
+            <h4>Isaías &amp; Vera Cabeleireiros</h4>
+            <p>Website institucional responsivo desenvolvido em HTML5, CSS3 e JavaScript sem frameworks, com catálogo de serviços, mapa de localização e agendamento integrado ao WhatsApp.</p>
+            <p class="stack">HTML5 · CSS3 · JavaScript · GitHub Pages</p>
+            <div class="card-links">
+              <a href="https://isaiasverahair.github.io/">Visitar site</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subhead">Análises de dados em R</h3>
+      <div class="grid grid-analyses">
+        <article class="card">
+          <div class="card-media">
+            <img src="assets/banner-cpam.png" alt="Banner apresentado na CPAM 2024 sobre tendências de temperatura" loading="lazy">
+          </div>
+          <div class="card-body">
+            <p class="card-meta">CPAM 2024 · USP · <span class="mono">1961–2023</span></p>
+            <h4>Tendências de TMin e TMax em Campos dos Goytacazes</h4>
+            <p>Oito índices ETCCDI (estação INMET <span class="mono">83698</span>) com Mann-Kendall e estimador de Sen. Resultados significativos (<span class="mono">p &lt; 0,05</span>): TNn <span class="mono">+0,19 °C</span>/década, TNx <span class="mono">+0,25 °C</span>/década, TXn <span class="mono">+0,28 °C</span>/década e TN90p <span class="mono">+1,62</span> dias/década.</p>
+            <p class="stack">R · ETCCDI · Mann-Kendall · Sen</p>
+            <div class="card-links">
+              <a href="https://github.com/nchnogueira/Portifolio/tree/main/Analise_de_Tendencias_TMin_TMax_Campos">Ver estudo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media">
+            <img src="assets/chuva-rs.gif" alt="Animação da precipitação acumulada por mesorregião do Rio Grande do Sul" loading="lazy">
+          </div>
+          <div class="card-body">
+            <p class="card-meta">INMET · <span class="mono">Abr–Mai 2024</span></p>
+            <h4>Precipitação extrema no Rio Grande do Sul</h4>
+            <p>Evolução temporal da precipitação acumulada por mesorregião a partir de <span class="mono">43</span> estações automáticas do INMET, com agregação espacial e animação cartográfica.</p>
+            <p class="stack">R · gganimate · sf</p>
+            <div class="card-links">
+              <a href="https://github.com/nchnogueira/Portifolio/tree/main/Evento_Precipitacao_Rio_Grande_do_Sul">Ver estudo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media">
+            <img src="assets/anomalias.png" alt="Tabela de anomalias térmicas mensais em Campos dos Goytacazes" loading="lazy">
+          </div>
+          <div class="card-body">
+            <p class="card-meta">INMET <span class="mono">83698</span> · <span class="mono">2011–2024</span></p>
+            <h4>Anomalias térmicas em Campos dos Goytacazes</h4>
+            <p>Desvios mensais em relação à normal climatológica <span class="mono">1981–2010</span>. Em <span class="mono">2024</span>, todos os meses com dado válido registraram anomalia positiva (pico de <span class="mono">+2,9 °C</span> em maio).</p>
+            <p class="stack">R · Tidyverse · gt</p>
+            <div class="card-links">
+              <a href="https://github.com/nchnogueira/Portifolio/tree/main/Anomalias_Temperatura_Campos">Ver estudo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media">
+            <img src="assets/r-downloads.png" alt="Diagrama de Sankey de downloads da linguagem R por versão" loading="lazy">
+          </div>
+          <div class="card-body">
+            <p class="card-meta">CRAN · <span class="mono">2012–2025</span></p>
+            <h4>Downloads da linguagem R por versão</h4>
+            <p>ETL paralelo de <span class="mono">4.569</span> arquivos diários de log (<span class="mono">1,7 GB</span>) com future.apply. Tempo reduzido de cerca de <span class="mono">3 h</span> para <span class="mono">50 min</span> em 8 núcleos, visualizado em diagrama Sankey.</p>
+            <p class="stack">R · future.apply · ggsankey</p>
+            <div class="card-links">
+              <a href="https://github.com/nchnogueira/Portifolio/tree/main/Numero_R_Downloads">Ver estudo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media">
+            <img src="assets/alcool.png" alt="Gráfico de dispersão entre consumo de álcool e expectativa de vida" loading="lazy">
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Our World in Data · <span class="mono">45</span> países</p>
+            <h4>Álcool, IDH e expectativa de vida</h4>
+            <p>Correlação de Spearman moderada (<span class="mono">ρ = 0,49; p &lt; 0,01</span>) com o IDH como variável de confusão. Estudo didático sobre a diferença entre correlação e causalidade.</p>
+            <p class="stack">R · ggplot2 · ggflags</p>
+            <div class="card-links">
+              <a href="https://github.com/nchnogueira/Portifolio/tree/main/Correlacao_Alcool_e_Expectativa_de_Vida">Ver estudo</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pesquisa" class="section">
+      <div class="section-head">
+        <h2>Pesquisa e produção científica</h2>
+        <p class="section-note">Dissertação em andamento (UENF/LAMET, orientação da Profa. Dra. Eliane B. Santos): extremos climáticos, secas e teleconexões ENSO no estado do Rio de Janeiro.</p>
+      </div>
+
+      <div class="research-lines" aria-label="Análises em andamento no mestrado">
+        <p class="research-lines-title">Frentes de análise em andamento no mestrado</p>
+        <ul>
+          <li>Precipitação anual e índice SPI a partir do CHIRPS v3 no Rio de Janeiro</li>
+          <li>Reanálise ERA5-Land em escala horária e diária</li>
+          <li>Análise de sensibilidade de completude em séries do INMET</li>
+          <li>Cruzamento climático com uso e cobertura da terra (MapBiomas)</li>
+        </ul>
+      </div>
+
+      <article class="pub-featured">
+        <p class="card-meta">Livro didático aberto · <span class="mono">2023</span> · NUPEM/UFRJ</p>
+        <h3>Um Guia Prático de Bioestatística com a Linguagem R</h3>
+        <p>Obra introdutória em língua portuguesa para graduandos em Ciências Biológicas e áreas da saúde, integrando probabilidade, estatística descritiva e testes de hipóteses ao uso prático de R e ggplot2.</p>
+        <span class="pub-award">Menção Honrosa — 12ª Semana de Integração Acadêmica da UFRJ (SIAC 2023)</span>
+      </article>
+
+      <ul class="pub-list">
+        <li>
+          <span class="pub-year">2025</span>
+          <div>
+            <strong>Análise espacial e temporal das temperaturas máximas anuais no estado do Rio de Janeiro</strong>
+            <span class="pub-venue">3º ClimaTecBr, Revista Educação, Clima e Tecnologias (NUPEM/UFRJ)</span>
+          </div>
+        </li>
+        <li>
+          <span class="pub-year">2025</span>
+          <div>
+            <strong>Caracterização temporal da temperatura do ar em Campos dos Goytacazes-RJ</strong>
+            <span class="pub-venue">22º Congresso Nacional de Meio Ambiente de Poços de Caldas</span>
+          </div>
+        </li>
+        <li>
+          <span class="pub-year">2024</span>
+          <div>
+            <strong>Mapeamento bibliométrico da relação entre Libras e Educação (Bibliometrix)</strong>
+            <span class="pub-venue">Coletânea Interdisciplinar dos Espaços Surdos, Even3</span>
+          </div>
+        </li>
+        <li>
+          <span class="pub-year">2024</span>
+          <div>
+            <strong>Processamento e Análise de Dados Ambientais com R</strong>
+            <span class="pub-venue">XVI Mostra de Extensão UENF-UFF-IFF-UFRRJ <span class="pub-award">Trabalho premiado em Meio Ambiente</span></span>
+          </div>
+        </li>
+        <li>
+          <span class="pub-year">2024</span>
+          <div>
+            <strong>Análise de tendências de temperaturas mínimas e máximas em Campos dos Goytacazes</strong>
+            <span class="pub-venue">CPAM 2024, USP (pôster)</span>
+          </div>
+        </li>
+        <li>
+          <span class="pub-year">2024</span>
+          <div>
+            <strong>Eventos secos e chuvosos com SPI em Nova Friburgo-RJ</strong>
+            <span class="pub-venue">CONFICT/CONPG, UENF (pôster)</span>
+          </div>
+        </li>
+        <li>
+          <span class="pub-year">2024</span>
+          <div>
+            <strong>Environmental Education, Racial Issues, and the 2030 Agenda</strong>
+            <span class="pub-venue">Relatório técnico, Cátedra UNESCO em EaD · DOI <span class="mono">10.5281/zenodo.10553090</span></span>
+          </div>
+        </li>
+        <li>
+          <span class="pub-year">2023</span>
+          <div>
+            <strong>Índices SPI e SPEI na Região Hidrográfica Baixo Paraíba do Sul e Itabapoana</strong>
+            <span class="pub-venue">Livro Gestão Ambiental (EPTEC) <span class="pub-award">Entre os 15 melhores trabalhos do 20º CNMA</span></span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="docencia" class="section">
+      <div class="section-head">
+        <h2>Docência e extensão</h2>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3 class="subhead-plain">Educação básica e técnica</h3>
+          <ul class="clean-list">
+            <li>Professor de Ciências (6º ao 9º ano), Centro Educacional Rico Talento, desde 2025.</li>
+            <li>Professor de Química, SEEDUC-RJ (2025).</li>
+            <li>Instrutor de Estatística Aplicada e Química Aplicada, Pronatec (2025).</li>
+            <li>Instrutor de Informática e Método Científico, Colégio Estadual Quinze de Novembro (2025).</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="subhead-plain">Ensino superior e extensão</h3>
+          <ul class="clean-list">
+            <li>Minicursos de R, ggplot2, Tidyverse e Estatística Básica (UENF e NUPEM/UFRJ, 2021–2024).</li>
+            <li>Monitor de Bioestatística na UFRJ por 4 anos e de Ecologia de Ecossistemas Terrestres.</li>
+            <li>Coordenador-geral do Festival ConexõesMundos 2023 (80 h).</li>
+            <li>PIBID Biologia: produção de podcasts educativos no ensino remoto.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="trajetoria" class="section">
+      <div class="section-head">
+        <h2>Trajetória</h2>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="timeline-year">2026–2028</span>
+          <div>
+            <strong>Mestrado em Ciências Naturais, UENF</strong>
+            <p>Bolsista CAPES. Climatologia e monitoramento de extremos no estado do Rio de Janeiro.</p>
+          </div>
+        </li>
+        <li>
+          <span class="timeline-year">2024–hoje</span>
+          <div>
+            <strong>Colaborador do Proamb.R, LAMET/UENF</strong>
+            <p>Manutenção do MeteoRApp, oficinas de R e divulgação científica.</p>
+          </div>
+        </li>
+        <li>
+          <span class="timeline-year">2022–2024</span>
+          <div>
+            <strong>Bolsista de extensão, LAMET/UENF</strong>
+            <p>Criação do MeteoRApp e pipelines com dados do INMET. Trabalho premiado na XVI Mostra de Extensão.</p>
+          </div>
+        </li>
+        <li>
+          <span class="timeline-year">2019–2024</span>
+          <div>
+            <strong>Licenciatura em Ciências Biológicas, UFRJ Macaé</strong>
+            <p>Monitoria, PIBID e extensão universitária.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="competencias" class="section">
+      <div class="section-head">
+        <h2>Competências</h2>
+        <p class="section-note">Idiomas: Português (nativo) e Inglês (avançado)</p>
+      </div>
+      <dl class="skills-grid">
+        <div class="skill-row">
+          <dt>Dados e estatística</dt>
+          <dd>R, Tidyverse, Python, Pandas, Polars, SQL, DuckDB, Shiny, Plotly, PCA, séries temporais, Mann-Kendall e Sen</dd>
+        </div>
+        <div class="skill-row">
+          <dt>Climatologia e GIS</dt>
+          <dd>ERA5-Land, CHIRPS v3, INMET, HidroWeb/ANA, Google Earth Engine, QGIS, terra, sf, exactextractr, SPI/SPEI, ETCCDI, MapBiomas</dd>
+        </div>
+        <div class="skill-row">
+          <dt>Desenvolvimento</dt>
+          <dd>JavaScript, TypeScript, HTML/CSS, Tailwind CSS, p5.js, Three.js, Leaflet, ECharts, FastAPI, Docker, Git, GitHub Actions, Typst</dd>
+        </div>
+        <div class="skill-row">
+          <dt>Educação</dt>
+          <dd>Aprendizagem baseada em projetos (PBL), STEAM, ensino por investigação, design instrucional e produção de material didático</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="contato" class="section section-contact">
+      <div class="section-head">
+        <h2>Contato</h2>
+        <p class="section-note">Aberto a colaborações de pesquisa, projetos de dados ambientais e docência</p>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:nchnogueira@gmail.com">nchnogueira@gmail.com</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/nchnogueira">LinkedIn</a>
+        <a class="btn btn-secondary" href="https://github.com/nchnogueira">GitHub</a>
+        <a class="btn btn-secondary" href="https://orcid.org/0000-0002-5077-4130">ORCID</a>
+        <a class="btn btn-secondary" href="https://lattes.cnpq.br/2784975258768462">Lattes</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>2026 · Nícolas Chenquel Nogueira</span>
+      <span>Código sob licença <a href="https://github.com/nchnogueira/Portifolio/blob/main/LICENSE">MIT</a></span>
+    </div>
+  </footer>
+</body>
+</html>
