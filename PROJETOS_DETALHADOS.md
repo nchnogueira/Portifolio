@@ -27,19 +27,20 @@ Painel interativo estático para exploração de 15 anos de observações meteor
 - **Acesso:** [nchnogueira.github.io/clima-rj-inmet](https://nchnogueira.github.io/clima-rj-inmet/)
 - **Repositório:** [github.com/nchnogueira/clima-rj-inmet](https://github.com/nchnogueira/clima-rj-inmet)
 
-### 3. Bio-N-Class: Simulações Científicas e Aulas Interativas
+### 3. Sci-Nogueira: Simulações Científicas e Aulas Interativas
 
 Portal aberto voltado ao ensino de Ciências da Natureza (Biologia e Física), executável diretamente no navegador sem etapa de instalação ou build.
 
-- **Módulos publicados (5):**
-  - [Origem da Vida e Estudo da Evolução](https://nchnogueira.github.io/Bio-N-Class/OrigemVida_Evolucao/)
-  - [Simulador de Seleção Natural](https://nchnogueira.github.io/Bio-N-Class/Selecao_Natural/) (baseado em agentes com cinco traços fenotípicos e curvas KDE)
-  - [Tipos de Reprodução](https://nchnogueira.github.io/Bio-N-Class/Tipos_Reproducao/)
-  - [Genética Mendeliana, Divisão Celular e Biotecnologia](https://nchnogueira.github.io/Bio-N-Class/Genetica_Mendeliana/) (quadro de Punnett interativo, simulação estocástica e CRISPR-Cas9)
-  - [FogueteLab — Foguetes de Garrafa PET](https://nchnogueira.github.io/Bio-N-Class/Fisica_Foguetes/) (cinemática, balística e lançamentos no padrão MOBFOG)
+- **Módulos publicados (6):**
+  - [Origem da Vida e Estudo da Evolução](https://nchnogueira.github.io/Sci-Nogueira/OrigemVida_Evolucao/)
+  - [Simulador de Seleção Natural](https://nchnogueira.github.io/Sci-Nogueira/Selecao_Natural/) (baseado em agentes com cinco traços fenotípicos e curvas KDE)
+  - [Tipos de Reprodução](https://nchnogueira.github.io/Sci-Nogueira/Tipos_Reproducao/)
+  - [Genética Mendeliana, Divisão Celular e Biotecnologia](https://nchnogueira.github.io/Sci-Nogueira/Genetica_Mendeliana/) (quadro de Punnett interativo, simulação estocástica e CRISPR-Cas9)
+  - [Células Procariontes e Eucariontes](https://nchnogueira.github.io/Sci-Nogueira/Citologia_Celulas/) (bancada virtual de microscopia em escala real, fichas vivas comparativas e quiz de revisão)
+  - [FogueteLab — Foguetes de Garrafa PET](https://nchnogueira.github.io/Sci-Nogueira/Fisica_Foguetes/) (cinemática, balística e lançamentos no padrão MOBFOG)
 - **Tecnologias:** HTML5, JavaScript (ES6+), p5.js, Tailwind CSS, KaTeX e GitHub Pages.
-- **Portal:** [nchnogueira.github.io/Bio-N-Class](https://nchnogueira.github.io/Bio-N-Class/)
-- **Repositório:** [github.com/nchnogueira/Bio-N-Class](https://github.com/nchnogueira/Bio-N-Class)
+- **Portal:** [nchnogueira.github.io/Sci-Nogueira](https://nchnogueira.github.io/Sci-Nogueira/)
+- **Repositório:** [github.com/nchnogueira/Sci-Nogueira](https://github.com/nchnogueira/Sci-Nogueira)
 
 ### 4. Simulador 3D do Experimento de Stern-Gerlach
 

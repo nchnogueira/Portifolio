@@ -144,7 +144,7 @@
       title: "Biologia, docência e divulgação aberta",
       desc: "Aulas interativas, livros didáticos e oficinas que unem método científico, ecologia, estatística aplicada e programação na educação básica e superior.",
       m1Label: "Módulos abertos",
-      m1Val: "5 simuladores Bio-N-Class",
+      m1Val: "6 módulos Sci-Nogueira",
       m2Label: "Formação e foco",
       m2Val: "UFRJ · UENF · BNCC / PBL",
       footer: "Bioestatística · Ensino por investigação · p5.js · KaTeX · Typst"
